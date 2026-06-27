@@ -1,0 +1,10 @@
+const fs = require('fs');
+const p = 'node_modules/expo-status-bar/build/StatusBar.js';
+let c = fs.readFileSync(p, 'utf8');
+c = c.replace(/from '\.\/StatusBar\.types'/g, "from './StatusBar.types.js'");
+c = c.replace(/from '\.\/setStatusBarBackgroundColor'/g, "from './setStatusBarBackgroundColor.js'");
+c = c.replace(/from '\.\/setStatusBarNetworkActivityIndicatorVisible'/g, "from './setStatusBarNetworkActivityIndicatorVisible.js'");
+c = c.replace(/from '\.\/setStatusBarStyle'/g, "from './setStatusBarStyle.js'");
+c = c.replace(/from '\.\/setStatusBarTranslucent'/g, "from './setStatusBarTranslucent.js'");
+fs.writeFileSync(p, c);
+console.log('Patched StatusBar.js');
